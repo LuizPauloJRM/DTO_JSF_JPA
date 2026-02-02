@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Cadastro de Funcionários</title>
+</h:head>
+
+<h:body>
+
+<h:form id="form">
+
+    <!-- Mensagens -->
+    <p:growl id="msgs" showDetail="true"/>
+
+    <!-- Painel Cadastro -->
+    <p:panel header="Cadastro de Funcionário">
+
+        <p:panelGrid columns="2" columnClasses="label,value">
+
+            <h:outputLabel value="Nome:" />
+            <p:inputText
+                value="#{funcionarioBean.funcionario.nome}"
+                required="true"
+                requiredMessage="Informe o nome"/>
+
+            <h:outputLabel value="CPF:" />
+            <p:inputText
+                value="#{funcionarioBean.funcionario.cpf}" />
+
+            <h:outputLabel value="Cargo:" />
+            <p:inputText
+                value="#{funcionarioBean.funcionario.cargo}" />
+
+        </p:panelGrid>
+
+        <br/>
+
+        <!-- Botão Salvar -->
+        <p:commandButton
+            value="Salvar"
+            icon="pi pi-save"
+            action="#{funcionarioBean.salvar}"
+            update="form msgs"/>
+
+    </p:panel>
+
+    <br/>
+
+    <!-- Tabela -->
+    <p:panel header="Funcionários Cadastrados">
+
+        <p:dataTable
+            value="#{funcionarioBean.lista}"
+            var="f"
+            emptyMessage="Nenhum funcionário encontrado">
+
+            <p:column headerText="ID">
+                #{f.id}
+            </p:column>
+
+            <p:column headerText="Nome">
+                #{f.nome}
+            </p:column>
+
+            <p:column headerText="CPF">
+                #{f.cpf}
+            </p:column>
+
+            <p:column headerText="Cargo">
+                #{f.cargo}
+            </p:column>
+
+            <p:column headerText="Ações" width="120">
+
+                <!-- Excluir -->
+                <p:commandButton
+                    icon="pi pi-trash"
+                    title="Excluir"
+                    styleClass="ui-button-danger"
+                    action="#{funcionarioBean.excluir(f.id)}"
+                    update="form msgs">
+
+                    <p:confirm header="Confirmação"
+                               message="Deseja excluir este funcionário?"
+                               icon="pi pi-exclamation-triangle"/>
+
+                </p:commandButton>
+
+            </p:column>
+
+        </p:dataTable>
+
+    </p:panel>
+
+    <!-- Confirm Dialog -->
+    <p:confirmDialog global="true">
+        <p:commandButton value="Sim" type="button"
+                         styleClass="ui-confirmdialog-yes"/>
+
+        <p:commandButton value="Não" type="button"
+                         styleClass="ui-confirmdialog-no ui-button-secondary"/>
+    </p:confirmDialog>
+
+</h:form>
+
+</h:body>
+</html>
